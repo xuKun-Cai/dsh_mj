@@ -84,12 +84,14 @@ def main():
     for t in tracks:
         if t.get("type") == "voice" and t.get("shot_id"):
             voice_by_shot[t["shot_id"]] = t
+    sub_index = 0
     for sh, tl in zip(shots, timeline):
         a = sh.get("audio") or {}
         text = a.get("dialogue") or a.get("narration") or ""
         if text:
+            sub_index += 1
             srt_lines.append(
-                f"{len(srt_lines)//2 + 1}\n{ms_to_srt_time(tl['start_ms'])} --> {ms_to_srt_time(tl['end_ms'])}\n{text}\n"
+                f"{sub_index}\n{ms_to_srt_time(tl['start_ms'])} --> {ms_to_srt_time(tl['end_ms'])}\n{text}\n"
             )
     out_dir = proj / "07-final"
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -154,17 +156,26 @@ def main():
             ok, log = run([FFMPEG, "-y", "-f", "concat", "-safe", "0", "-i", str(list_file),
                            "-c", "copy", str(joined)], cwd=tmp_dir)
             if ok:
-                # subtitles burn-in
-                ok2, log2 = run([FFMPEG, "-y", "-i", str(joined),
-                                 "-vf", f"subtitles={srt_path.name}",
-                                 "-c:v", "libx264", "-preset", "ultrafast" if args.fast else "medium",
-                                 "-c:a", "aac", str(video_path)], cwd=out_dir)
-                if ok2:
-                    made_video = True
-                else:
-                    notes.append(f"subtitle burn-in failed ({log2[:120]}); keeping joined without subtitles")
+                # If frames were pre-subtitled with burn_subtitles_local.py, the
+                # text is already in the picture — do NOT run the ffmpeg
+                # subtitles filter (many builds lack libass) and never double it.
+                pre_burned = bool(frames) and all(
+                    "_subtitled/" in (f.get("image_path") or "") for f in frames.values()
+                )
+                if pre_burned:
                     shutil.copy(joined, video_path)
                     made_video = True
+                else:
+                    ok2, log2 = run([FFMPEG, "-y", "-i", str(joined),
+                                     "-vf", f"subtitles={srt_path.name}",
+                                     "-c:v", "libx264", "-preset", "ultrafast" if args.fast else "medium",
+                                     "-c:a", "aac", str(video_path)], cwd=out_dir)
+                    if ok2:
+                        made_video = True
+                    else:
+                        notes.append(f"subtitle burn-in failed ({log2[:120]}); keeping joined without subtitles")
+                        shutil.copy(joined, video_path)
+                        made_video = True
             else:
                 notes.append(f"concat failed ({log[:120]})")
 
@@ -186,7 +197,7 @@ def main():
     }
     (out_dir / "final.json").write_text(json.dumps(final, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"Wrote {out_dir/'final.json'}")
-    print(f"Shots: {len(shots)}  Duration: {total}ms  Subtitles: {len(srt_lines)//2}")
+    print(f"Shots: {len(shots)}  Duration: {total}ms  Subtitles: {len(srt_lines)}")
     print(f"Video: {video_path if made_video else 'NOT produced (see notes)'}")
     if notes:
         print(f"Notes: {len(notes)} degradation item(s)")

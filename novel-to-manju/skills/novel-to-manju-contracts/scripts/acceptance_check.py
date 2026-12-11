@@ -411,6 +411,34 @@ def check_final(data, shot_ids, report):
             report.fail(f"[final] timeline entry {sid} end_ms <= start_ms")
 
 
+def check_final_quality(data, report, proj=None):
+    """Quality gate: a finished manju must use real AI frames and real voice.
+
+    Placeholder frames / pending voice tracks are fine for pipeline smoke tests,
+    but must never pass as a deliverable final. This guard prevents a degraded
+    draft from being reported as a finished comic drama.
+    """
+    fin = data.get("final")
+    if not fin:
+        return
+    fr = data.get("frames") or {}
+    placeholders = [f.get("shot_id") for f in (fr.get("frames") or [])
+                    if "placeholder" in (f.get("notes") or "").lower()]
+    if placeholders:
+        report.fail(f"[final/quality] {len(placeholders)} frame(s) are PLACEHOLDER, not real AI images: "
+                    f"{placeholders[:5]} — not a valid deliverable")
+    au = data.get("audio") or {}
+    pending_voice = [t.get("id") for t in (au.get("tracks") or [])
+                     if t.get("type") == "voice" and t.get("status") in (None, "", "pending")]
+    if pending_voice:
+        report.fail(f"[final/quality] {len(pending_voice)} voice track(s) not synthesized: "
+                    f"{pending_voice[:5]} — final must have real voice to be a deliverable")
+    if (fin.get("quality") or "").startswith("REJECTED"):
+        report.fail("[final/quality] final.json explicitly marked REJECTED")
+    if not placeholders and not pending_voice:
+        report.ok("[final/quality] real frames and voice present")
+
+
 def main():
     ap = argparse.ArgumentParser(description="Acceptance checker for a novel-to-manju project")
     ap.add_argument("project_dir", help="Path to the project directory")
@@ -449,6 +477,7 @@ def main():
     check_frames(data, shot_ids, report, proj=proj)
     check_audio(data, shot_ids, report, proj=proj)
     check_final(data, shot_ids, report)
+    check_final_quality(data, report, proj=proj)
 
     for msg in report.passed:
         print(f"  PASS  {msg}")

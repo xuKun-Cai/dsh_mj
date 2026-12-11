@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Consola del flujo de cómic",
+    "description": "Muestra la canalización de novela a cómic y siete interruptores de pasos en una pestaña de sesión, guardados localmente por sesión.",
+    "detail": "docs/DETAIL.md"
+  }
+}

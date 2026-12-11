@@ -1,0 +1,46 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "novel-to-manju/storyboard/v1",
+  "title": "Storyboard 分镜表",
+  "type": "object",
+  "required": ["schema", "version", "project_id", "shots"],
+  "properties": {
+    "schema": { "const": "storyboard/v1" },
+    "version": { "type": "string" },
+    "project_id": { "type": "string" },
+    "aspect_ratio": { "type": "string", "example": "16:9" },
+    "shots": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/shot" }
+    }
+  },
+  "definitions": {
+    "shot": {
+      "type": "object",
+      "required": ["id", "index", "scene_id", "duration_ms", "visual_prompt", "audio"],
+      "properties": {
+        "id": { "type": "string", "example": "shot-001" },
+        "index": { "type": "integer" },
+        "scene_id": { "type": "string", "description": "所属剧本场景 id" },
+        "beat_ids": { "type": "array", "items": { "type": "string" }, "description": "覆盖的剧情节拍" },
+        "duration_ms": { "type": "integer", "description": "镜头时长（毫秒）" },
+        "camera": { "type": "string", "description": "运镜，如 全景/推近/特写/摇镜" },
+        "visual_prompt": { "type": "string", "description": "画面描述（可直接用于图像生成）" },
+        "character_ids": { "type": "array", "items": { "type": "string" } },
+        "location_id": { "type": "string" },
+        "audio": {
+          "type": "object",
+          "description": "该镜头的音频信息",
+          "properties": {
+            "dialogue": { "type": "string", "description": "台词（如有）" },
+            "speaker": { "type": "string" },
+            "emotion": { "type": "string" },
+            "narration": { "type": "string", "description": "旁白（如有）" },
+            "sfx": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "transition_out": { "type": "string", "description": "转场，如 切/淡入淡出/叠化" }
+      }
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Console du flux de bande dessinée",
+    "description": "Affiche le pipeline roman en bande dessinée et sept interrupteurs d'étapes dans un onglet de session, enregistrés localement par session.",
+    "detail": "docs/DETAIL.md"
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "novel-to-manju/bible/v1",
+  "title": "Bible 设定集",
+  "type": "object",
+  "required": ["schema", "version", "project_id", "style", "characters", "locations"],
+  "properties": {
+    "schema": { "const": "bible/v1" },
+    "version": { "type": "string" },
+    "project_id": { "type": "string" },
+    "style": {
+      "type": "object",
+      "description": "全局画风规范",
+      "properties": {
+        "name": { "type": "string", "example": "国漫水墨风" },
+        "description": { "type": "string" },
+        "palette": { "type": "array", "items": { "type": "string" }, "description": "主色 HEX 列表" },
+        "keywords": { "type": "array", "items": { "type": "string" }, "description": "用于图像生成的风格关键词" },
+        "aspect_ratio": { "type": "string", "example": "16:9", "description": "画面比例" }
+      }
+    },
+    "characters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "appearance", "personality"],
+        "properties": {
+          "id": { "type": "string", "example": "char-001" },
+          "name": { "type": "string" },
+          "role": { "type": "string" },
+          "appearance": { "type": "string", "description": "外貌描述（用于角色形象一致性）" },
+          "personality": { "type": "string", "description": "性格标签" },
+          "expression_profile": {
+            "type": "object",
+            "description": "性格→表演调制档案：控制该角色表情/神态/动作，使同一情绪在不同性格上表现不同",
+            "required": ["baseline", "expression_map", "motion_style"],
+            "properties": {
+              "baseline": { "type": "string", "description": "表演基调，如'清冷克制'/'开朗外放'" },
+              "expression_map": {
+                "type": "object",
+                "description": "情绪→具体表情神态动作描述。key 为 emotion 取值，value 为该性格下此情绪的外化表现",
+                "additionalProperties": { "type": "string" },
+                "properties": {
+                  "平静": { "type": "string" },
+                  "冷静": { "type": "string" },
+                  "愤怒": { "type": "string" },
+                  "悲伤": { "type": "string" },
+                  "喜悦": { "type": "string" },
+                  "紧张": { "type": "string" },
+                  "恐惧": { "type": "string" },
+                  "惊讶": { "type": "string" },
+                  "沉重": { "type": "string" },
+                  "讽刺": { "type": "string" },
+                  "温柔": { "type": "string" },
+                  "坚定": { "type": "string" }
+                }
+              },
+              "motion_style": { "type": "string", "description": "动作节奏与幅度，如'幅度小、克制、留白多'/'幅度大、灵动、外放'" }
+            }
+          },
+          "outfits": { "type": "array", "items": { "type": "string" } },
+          "voice": { "type": "string", "description": "配音声线描述" },
+          "reference_image": { "type": "string", "description": "角色定妆图路径（如有）" }
+        }
+      }
+    },
+    "locations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "description"],
+        "properties": {
+          "id": { "type": "string", "example": "loc-001" },
+          "name": { "type": "string" },
+          "description": { "type": "string" },
+          "reference_image": { "type": "string" }
+        }
+      }
+    },
+    "props": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "description": { "type": "string" }
+        }
+      }
+    }
+  }
+}

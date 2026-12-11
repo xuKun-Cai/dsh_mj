@@ -1,0 +1,31 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "novel-to-manju/audio/v1",
+  "title": "Audio 音频清单",
+  "type": "object",
+  "required": ["schema", "version", "project_id", "tracks"],
+  "properties": {
+    "schema": { "const": "audio/v1" },
+    "version": { "type": "string" },
+    "project_id": { "type": "string" },
+    "tracks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "type", "file_path"],
+        "properties": {
+          "id": { "type": "string", "example": "aud-001" },
+          "type": { "type": "string", "enum": ["voice", "sfx", "bgm"] },
+          "shot_id": { "type": "string", "description": "关联镜头（BGM 可为空）" },
+          "character_id": { "type": "string", "description": "配音角色" },
+          "text": { "type": "string", "description": "配音/旁白文本" },
+          "emotion": { "type": "string" },
+          "file_path": { "type": "string" },
+          "duration_ms": { "type": "integer" },
+          "status": { "type": "string", "enum": ["pending", "generated", "approved"] },
+          "notes": { "type": "string", "description": "合成指令：声线+表演基调+情绪调制（供 TTS 使用）" }
+        }
+      }
+    }
+  }
+}

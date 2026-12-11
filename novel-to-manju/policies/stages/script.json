@@ -1,0 +1,12 @@
+{
+  "schema": "policy/v1",
+  "version": "1.0.0",
+  "name": "剧本改编步骤策略",
+  "description": "高对白密度，每行字数上限放宽到 100。其余继承全局。",
+  "creation": {
+    "script": {
+      "dialogue_density": "high",
+      "max_chars_per_line": 100
+    }
+  }
+}

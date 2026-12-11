@@ -1,0 +1,174 @@
+{
+  "schema": "script/v1",
+  "version": "1.0.0",
+  "project_id": "demo-import",
+  "title": "雨夜来客",
+  "source_chapters": ["ch-001", "ch-002"],
+  "scenes": [
+    {
+      "id": "sc-001",
+      "index": 1,
+      "heading": "1. 雨夜·天台 初见",
+      "location": "城市天台",
+      "time": "深夜",
+      "location_id": "loc-001",
+      "summary": "林川在天台等候，苏晚现身，旧案初提。",
+      "beats": [
+        {
+          "id": "beat-001",
+          "type": "action",
+          "action": "暴雨中的天台，霓虹灯在水洼里碎成一片。林川撑黑伞站在边缘，风衣翻动，目视远方灯火",
+          "character_id": "char-001",
+          "note": "外化环境+人物状态"
+        },
+        {
+          "id": "beat-002",
+          "type": "action",
+          "action": "身后传来脚步声，苏晚撑米色雨伞缓缓走近，停下",
+          "character_id": "char-002"
+        },
+        {
+          "id": "beat-003",
+          "type": "dialogue",
+          "character_id": "char-002",
+          "speaker": "苏晚",
+          "text": "你终于来了。",
+          "emotion": "冷静"
+        },
+        {
+          "id": "beat-004",
+          "type": "action",
+          "action": "林川背对苏晚，没有回头，手指收紧伞柄",
+          "character_id": "char-001"
+        },
+        {
+          "id": "beat-005",
+          "type": "dialogue",
+          "character_id": "char-001",
+          "speaker": "林川",
+          "text": "这案子，藏了三年。今晚该有个了结。",
+          "emotion": "沉重"
+        },
+        {
+          "id": "beat-006",
+          "type": "action",
+          "action": "苏晚在林川身后三步处停住，抬眼看他背影",
+          "character_id": "char-002"
+        },
+        {
+          "id": "beat-007",
+          "type": "dialogue",
+          "character_id": "char-002",
+          "speaker": "苏晚",
+          "text": "你查到的，和你以为的，不一样。",
+          "emotion": "平静"
+        },
+        {
+          "id": "beat-008",
+          "type": "action",
+          "action": "林川猛地转身，目光锐利地锁定苏晚",
+          "character_id": "char-001"
+        },
+        {
+          "id": "beat-009",
+          "type": "dialogue",
+          "character_id": "char-001",
+          "speaker": "林川",
+          "text": "那你告诉我，真相是什么。",
+          "emotion": "坚定"
+        },
+        {
+          "id": "beat-010",
+          "type": "action",
+          "action": "苏晚从怀里取出一只旧怀表，双手递到林川面前",
+          "character_id": "char-002"
+        },
+        {
+          "id": "beat-011",
+          "type": "dialogue",
+          "character_id": "char-002",
+          "speaker": "苏晚",
+          "text": "三年前那晚，我看见了。",
+          "emotion": "沉重"
+        }
+      ]
+    },
+    {
+      "id": "sc-002",
+      "index": 2,
+      "heading": "2. 雨夜·天台 怀表",
+      "location": "城市天台",
+      "time": "深夜",
+      "location_id": "loc-001",
+      "summary": "怀表揭开线索，林川确认死者身份，真相浮现。",
+      "beats": [
+        {
+          "id": "beat-012",
+          "type": "action",
+          "action": "林川接过怀表，指腹摩挲磨损的表壳，手微微一顿",
+          "character_id": "char-001"
+        },
+        {
+          "id": "beat-013",
+          "type": "dialogue",
+          "character_id": "char-001",
+          "speaker": "林川",
+          "text": "这是死者的。",
+          "emotion": "沉重"
+        },
+        {
+          "id": "beat-014",
+          "type": "dialogue",
+          "character_id": "char-002",
+          "speaker": "苏晚",
+          "text": "是。",
+          "emotion": "平静"
+        },
+        {
+          "id": "beat-015",
+          "type": "dialogue",
+          "character_id": "char-002",
+          "speaker": "苏晚",
+          "text": "但他不是自杀。",
+          "emotion": "坚定"
+        },
+        {
+          "id": "beat-016",
+          "type": "action",
+          "action": "雨越下越大。林川把怀表举到眼前，借霓虹光看清表背刻字，脸色骤变",
+          "character_id": "char-001"
+        },
+        {
+          "id": "beat-017",
+          "type": "dialogue",
+          "character_id": "char-002",
+          "speaker": "苏晚",
+          "text": "林川。",
+          "emotion": "紧张"
+        },
+        {
+          "id": "beat-018",
+          "type": "dialogue",
+          "character_id": "char-002",
+          "speaker": "苏晚",
+          "text": "你也看到了。",
+          "emotion": "平静"
+        },
+        {
+          "id": "beat-019",
+          "type": "action",
+          "action": "林川沉默良久，将怀表攥进掌心，指节发白",
+          "character_id": "char-001"
+        },
+        {
+          "id": "beat-020",
+          "type": "dialogue",
+          "character_id": "char-001",
+          "speaker": "林川",
+          "text": "我看到了。",
+          "emotion": "沉重"
+        }
+      ]
+    }
+  ]
+}

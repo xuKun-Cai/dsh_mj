@@ -1,0 +1,54 @@
+{
+  "schema": "storyboard/v1",
+  "version": "1.0.0",
+  "project_id": "demo-rainy-rooftop",
+  "aspect_ratio": "16:9",
+  "shots": [
+    {
+      "id": "shot-001",
+      "index": 1,
+      "scene_id": "sc-001",
+      "beat_ids": [
+        "beat-001"
+      ],
+      "duration_ms": 4000,
+      "camera": "全景缓推",
+      "visual_prompt": "深夜暴雨中的城市天台，一名穿深色风衣的男人撑伞站在天台边缘，远处城市灯火朦胧，冷色调电影感光影",
+      "character_ids": [
+        "char-001"
+      ],
+      "location_id": "loc-001",
+      "audio": {
+        "narration": "深夜，城市笼罩在暴雨中。",
+        "sfx": [
+          "雨声"
+        ]
+      },
+      "transition_out": "切"
+    },
+    {
+      "id": "shot-002",
+      "index": 2,
+      "scene_id": "sc-001",
+      "beat_ids": [
+        "beat-002"
+      ],
+      "duration_ms": 3000,
+      "camera": "过肩特写",
+      "visual_prompt": "雨夜天台，米色风衣长发女子凝视前方，神情冷静神秘，雨水打湿发丝，眼神清冷专注，表情几乎不变，冷色调电影光影",
+      "character_ids": [
+        "char-002"
+      ],
+      "location_id": "loc-001",
+      "audio": {
+        "dialogue": "你终于来了。",
+        "speaker": "苏晚",
+        "emotion": "冷静",
+        "sfx": [
+          "雨声"
+        ]
+      },
+      "transition_out": "切"
+    }
+  ]
+}

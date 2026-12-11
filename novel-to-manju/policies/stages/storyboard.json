@@ -1,0 +1,12 @@
+{
+  "schema": "policy/v1",
+  "version": "1.0.0",
+  "name": "分镜步骤策略",
+  "description": "快节奏运镜，镜头时长上限压到 4000ms。其余继承全局。",
+  "creation": {
+    "storyboard": {
+      "duration_ms": { "max": 4000 },
+      "camera_style": "快节奏"
+    }
+  }
+}

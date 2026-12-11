@@ -1,0 +1,38 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "novel-to-manju/project/v1",
+  "title": "Project 项目元信息",
+  "type": "object",
+  "required": ["schema", "version", "project_id", "title", "created_at", "pipeline"],
+  "properties": {
+    "schema": { "const": "project/v1" },
+    "version": { "type": "string", "example": "1.0.0" },
+    "project_id": { "type": "string", "description": "全局唯一 id，短横线小写", "pattern": "^[a-z0-9-]+$" },
+    "title": { "type": "string", "description": "作品标题" },
+    "author": { "type": "string", "description": "作者 / 来源" },
+    "genre": { "type": "string", "description": "题材，如 玄幻/都市/悬疑" },
+    "source": {
+      "type": "object",
+      "description": "素材来源",
+      "properties": {
+        "type": { "type": "string", "enum": ["generated", "imported", "manual"] },
+        "origin": { "type": "string", "description": "来源描述或原文件名" }
+      }
+    },
+    "language": { "type": "string", "default": "zh-CN" },
+    "created_at": { "type": "string", "format": "date-time" },
+    "updated_at": { "type": "string", "format": "date-time" },
+    "pipeline": {
+      "type": "object",
+      "description": "各阶段完成状态",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "status": { "type": "string", "enum": ["pending", "in_progress", "done", "skipped"] },
+          "output": { "type": "string", "description": "输出文件路径" },
+          "updated_at": { "type": "string", "format": "date-time" }
+        }
+      }
+    }
+  }
+}

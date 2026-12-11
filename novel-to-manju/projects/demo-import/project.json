@@ -1,0 +1,51 @@
+{
+  "schema": "project/v1",
+  "version": "1.0.0",
+  "project_id": "demo-import",
+  "title": "雨夜来客",
+  "author": "佚名",
+  "genre": "都市悬疑",
+  "source": {
+    "type": "imported",
+    "origin": "sample-novel.txt"
+  },
+  "language": "zh-CN",
+  "created_at": "2026-12-11T13:55:00+08:00",
+  "updated_at": "2026-12-11T13:55:00+08:00",
+  "pipeline": {
+    "import": {
+      "status": "done",
+      "output": "01-novel/novel.json"
+    },
+    "novel": {
+      "status": "skipped",
+      "output": "01-novel/novel.json"
+    },
+    "script": {
+      "status": "done",
+      "output": "02-script/script.json"
+    },
+    "bible": {
+      "status": "done",
+      "output": "03-bible/bible.json"
+    },
+    "storyboard": {
+      "status": "done",
+      "output": "04-storyboard/storyboard.json"
+    },
+    "frames": {
+      "status": "in_progress",
+      "output": "05-frames/frames.json",
+      "notes": "manifest ready (20); 1 placeholder frame; real generation needs image API key"
+    },
+    "audio": {
+      "status": "in_progress",
+      "output": "06-audio/audio.json",
+      "notes": "manifest ready (13 tracks); synthesis needs TTS service"
+    },
+    "final": {
+      "status": "pending",
+      "output": "07-final/final.json"
+    }
+  }
+}

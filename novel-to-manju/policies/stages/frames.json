@@ -1,0 +1,17 @@
+{
+  "schema": "policy/v1",
+  "version": "1.0.0",
+  "name": "画面步骤策略",
+  "description": "强制用定妆图参考锁定角色形象。其余继承全局。",
+  "creation": {
+    "frames": {
+      "prefer_reference_image": true
+    }
+  },
+  "execution": {
+    "tools": {
+      "image_provider": "",
+      "image_model": ""
+    }
+  }
+}

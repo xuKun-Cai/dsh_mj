@@ -1,0 +1,130 @@
+{
+  "schema": "novel/v1",
+  "version": "1.0.0",
+  "project_id": "demo-import",
+  "title": "雨夜来客",
+  "synopsis": "",
+  "metadata": {
+    "genre": "都市悬疑",
+    "tags": [],
+    "author": "佚名",
+    "source_file": "sample-novel.txt"
+  },
+  "characters": [],
+  "chapters": [
+    {
+      "id": "ch-001",
+      "index": 1,
+      "title": "雨夜来客",
+      "paragraphs": [
+        {
+          "type": "narration",
+          "text": "深夜，城市笼罩在暴雨中。雨水敲打着玻璃，霓虹灯在水洼里碎成一片。"
+        },
+        {
+          "type": "narration",
+          "text": "林川站在天台边缘，撑着一把黑伞。风衣被风吹得翻动，他望着远处的灯火，眼神疲惫。"
+        },
+        {
+          "type": "narration",
+          "text": "身后传来脚步声。一个女人撑着米色雨伞，慢慢走近。是苏晚。"
+        },
+        {
+          "type": "dialogue",
+          "text": "你终于来了。"
+        },
+        {
+          "type": "narration",
+          "text": "苏晚说。她的声音很轻，却穿透雨声。"
+        },
+        {
+          "type": "narration",
+          "text": "林川没有回头。"
+        },
+        {
+          "type": "dialogue",
+          "text": "这案子，藏了三年。今晚该有个了结。"
+        },
+        {
+          "type": "narration",
+          "text": "苏晚在他身后三步远的地方停下。"
+        },
+        {
+          "type": "dialogue",
+          "text": "你查到的，和你以为的，不一样。"
+        },
+        {
+          "type": "narration",
+          "text": "林川转过身，目光锐利。"
+        },
+        {
+          "type": "dialogue",
+          "text": "那你告诉我，真相是什么。"
+        },
+        {
+          "type": "narration",
+          "text": "苏晚从怀里取出一只旧怀表，递到他面前。"
+        },
+        {
+          "type": "dialogue",
+          "text": "三年前那晚，我看见了。"
+        }
+      ]
+    },
+    {
+      "id": "ch-002",
+      "index": 2,
+      "title": "天台对峙",
+      "paragraphs": [
+        {
+          "type": "narration",
+          "text": "林川接过怀表，指腹摩挲着磨损的表壳。他的手微微一顿。"
+        },
+        {
+          "type": "dialogue",
+          "text": "这是死者的。"
+        },
+        {
+          "type": "narration",
+          "text": "他说，声音低沉。"
+        },
+        {
+          "type": "dialogue",
+          "text": "是。"
+        },
+        {
+          "type": "narration",
+          "text": "苏晚点头，"
+        },
+        {
+          "type": "dialogue",
+          "text": "但他不是自杀。"
+        },
+        {
+          "type": "narration",
+          "text": "雨越下越大。林川把怀表举到眼前，借着远处霓虹的光，看清表背刻的一行字。他的脸色变了。"
+        },
+        {
+          "type": "dialogue",
+          "text": "林川。"
+        },
+        {
+          "type": "narration",
+          "text": "苏晚叫他的名字，"
+        },
+        {
+          "type": "dialogue",
+          "text": "你也看到了。"
+        },
+        {
+          "type": "narration",
+          "text": "林川沉默良久，把怀表攥进掌心。"
+        },
+        {
+          "type": "dialogue",
+          "text": "我看到了。"
+        }
+      ]
+    }
+  ]
+}

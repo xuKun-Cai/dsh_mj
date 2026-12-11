@@ -1,0 +1,43 @@
+{
+  "schema": "script/v1",
+  "version": "1.0.0",
+  "project_id": "demo-rainy-rooftop",
+  "title": "雨夜天台",
+  "source_chapters": ["ch-001"],
+  "scenes": [
+    {
+      "id": "sc-001",
+      "index": 1,
+      "heading": "1. 雨夜·天台",
+      "location": "城市天台",
+      "time": "深夜",
+      "location_id": "loc-001",
+      "summary": "林川与苏晚在天台对峙，旧案浮现。",
+      "beats": [
+        {
+          "id": "beat-001",
+          "type": "action",
+          "character_id": "char-001",
+          "action": "林川撑伞站在天台边缘，雨水顺着伞骨滴落",
+          "note": "由旁白转化"
+        },
+        {
+          "id": "beat-002",
+          "type": "dialogue",
+          "speaker": "苏晚",
+          "character_id": "char-002",
+          "text": "你终于来了。",
+          "emotion": "冷静"
+        },
+        {
+          "id": "beat-003",
+          "type": "dialogue",
+          "speaker": "林川",
+          "character_id": "char-001",
+          "text": "这案子，藏了三年。今晚该有个了结。",
+          "emotion": "沉重"
+        }
+      ]
+    }
+  ]
+}

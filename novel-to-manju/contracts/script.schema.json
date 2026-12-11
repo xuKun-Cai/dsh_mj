@@ -1,0 +1,52 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "novel-to-manju/script/v1",
+  "title": "Script 分场剧本",
+  "type": "object",
+  "required": ["schema", "version", "project_id", "title", "scenes"],
+  "properties": {
+    "schema": { "const": "script/v1" },
+    "version": { "type": "string" },
+    "project_id": { "type": "string" },
+    "title": { "type": "string" },
+    "source_chapters": { "type": "array", "items": { "type": "string" }, "description": "来源章节 id" },
+    "scenes": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/scene" }
+    }
+  },
+  "definitions": {
+    "scene": {
+      "type": "object",
+      "required": ["id", "index", "heading", "location", "time", "beats"],
+      "properties": {
+        "id": { "type": "string", "example": "sc-001" },
+        "index": { "type": "integer" },
+        "heading": { "type": "string", "description": "场景标题，如「1. 雨夜·天台」" },
+        "location": { "type": "string", "description": "地点" },
+        "time": { "type": "string", "description": "时间，如「夜」「黄昏」" },
+        "location_id": { "type": "string", "description": "关联 bible 的场景 id" },
+        "summary": { "type": "string", "description": "本场梗概" },
+        "beats": {
+          "type": "array",
+          "description": "按时间顺序的剧情节拍",
+          "items": { "$ref": "#/definitions/beat" }
+        }
+      }
+    },
+    "beat": {
+      "type": "object",
+      "required": ["id", "type"],
+      "properties": {
+        "id": { "type": "string", "example": "beat-001" },
+        "type": { "type": "string", "enum": ["action", "dialogue", "narration", "transition"] },
+        "character_id": { "type": "string", "description": "涉及角色 id" },
+        "speaker": { "type": "string", "description": "说话人（对白时）" },
+        "text": { "type": "string", "description": "台词或旁白正文" },
+        "action": { "type": "string", "description": "动作/表情描述" },
+        "emotion": { "type": "string", "description": "情绪，供配音参考" },
+        "note": { "type": "string", "description": "改编备注" }
+      }
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Comic-Workflow-Konsole",
+    "description": "Zeigt die Roman-zu-Comic-Pipeline und sieben Schritt-Schalter in einem Sitzungs-Tab, lokal pro Sitzung gespeichert.",
+    "detail": "docs/DETAIL.md"
+  }
+}

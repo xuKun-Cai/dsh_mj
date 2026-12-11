@@ -1,0 +1,16 @@
+{
+  "schema": "policy/v1",
+  "version": "1.0.0",
+  "name": "合成步骤策略",
+  "description": "严格模式：不允许降级，缺图缺音直接失败以暴露问题。其余继承全局。",
+  "execution": {
+    "strictness": {
+      "allow_degradation": false,
+      "fail_on_warning": true
+    },
+    "degradation": {
+      "missing_image": "fail",
+      "missing_audio": "fail"
+    }
+  }
+}

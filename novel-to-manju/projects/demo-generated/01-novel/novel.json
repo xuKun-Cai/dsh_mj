@@ -1,0 +1,54 @@
+{
+  "schema": "novel/v1",
+  "version": "1.0.0",
+  "project_id": "demo-generated",
+  "title": "旧书店的来信",
+  "synopsis": "一间老书店的老板连续收到没有寄件人的信，信里预言了街区的消失。他循着线索，发现三十年前一场被遗忘的火灾。",
+  "metadata": {
+    "genre": "都市悬疑",
+    "tags": ["悬疑", "旧书店", "信件", "火灾"],
+    "author": "AI 生成",
+    "source_file": ""
+  },
+  "characters": [
+    { "id": "char-001", "name": "陈默", "role": "主角", "description": "旧书店老板，五十多岁，沉默寡言" },
+    { "id": "char-002", "name": "少女", "role": "关键人物", "description": "送信的神秘少女，十七八岁" }
+  ],
+  "chapters": [
+    {
+      "id": "ch-001",
+      "index": 1,
+      "title": "第一章 没有寄件人的信",
+      "paragraphs": [
+        { "type": "scene", "text": "清晨的旧书店，灰尘在斜射的阳光里浮动。门铃叮当一响，一封泛黄的信从门缝滑进来。" },
+        { "type": "narration", "text": "陈默弯腰拾起信。信封上没有寄件人，只写着他的名字，字迹陌生而工整。" },
+        { "type": "dialogue", "speaker": "陈默", "text": "又是这种信。" },
+        { "type": "thought", "text": "这是这个月的第三封了，每一封都在说同一件事——这条街要消失了。" },
+        { "type": "scene", "text": "他拆开信，一张褪色的照片滑落出来：三十年前的这条街，一家叫『长明』的书店正在冒烟。" }
+      ]
+    },
+    {
+      "id": "ch-002",
+      "index": 2,
+      "title": "第二章 送信的少女",
+      "paragraphs": [
+        { "type": "scene", "text": "午后，雨敲着书店的玻璃。一个穿校服的少女推门进来，把一封信放在柜台上。" },
+        { "type": "dialogue", "speaker": "少女", "text": "老板，又有一封。这次是给我的。" },
+        { "type": "dialogue", "speaker": "陈默", "text": "谁让你送的？" },
+        { "type": "dialogue", "speaker": "少女", "text": "一个我不认识的人。他说，只有你肯看。" },
+        { "type": "narration", "text": "陈默盯着少女离去时湿漉漉的脚印，心里一沉——她走的方向，正是照片里着火的那家书店。" }
+      ]
+    },
+    {
+      "id": "ch-003",
+      "index": 3,
+      "title": "第三章 长明书店",
+      "paragraphs": [
+        { "type": "scene", "text": "深夜，陈默撬开早已封死的『长明书店』后门。焦黑的木梁还在，地上一只烧变形的怀表。" },
+        { "type": "dialogue", "speaker": "陈默", "text": "原来如此。三十年前，这里不是失火，是有人放的火。" },
+        { "type": "narration", "text": "他认出怀表背面的刻字——那是他父亲的名字。信不是预言，是一份迟来的控诉。" },
+        { "type": "thought", "text": "他握紧怀表，第一次觉得，这条街的消失，也许是他必须完成的了结。" }
+      ]
+    }
+  ]
+}

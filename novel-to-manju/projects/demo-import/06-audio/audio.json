@@ -1,0 +1,163 @@
+{
+  "schema": "audio/v1",
+  "version": "1.0.0",
+  "project_id": "demo-import",
+  "tracks": [
+    {
+      "id": "aud-001",
+      "type": "sfx",
+      "shot_id": "shot-001",
+      "character_id": "",
+      "text": "雨声",
+      "emotion": "",
+      "file_path": "06-audio/aud-001.mp3",
+      "duration_ms": 0,
+      "status": "pending",
+      "notes": "环境音：雨声"
+    },
+    {
+      "id": "aud-002",
+      "type": "voice",
+      "shot_id": "shot-003",
+      "character_id": "char-002",
+      "text": "你终于来了。",
+      "emotion": "冷静",
+      "file_path": "06-audio/aud-002.mp3",
+      "duration_ms": 0,
+      "status": "pending",
+      "notes": "声线：清冷女声，克制而清晰；基调：清冷神秘、疏离克制；情绪「冷静」→ 语速平稳、音调低、几乎无起伏"
+    },
+    {
+      "id": "aud-003",
+      "type": "voice",
+      "shot_id": "shot-005",
+      "character_id": "char-001",
+      "text": "这案子，藏了三年。今晚该有个了结。",
+      "emotion": "沉重",
+      "file_path": "06-audio/aud-003.mp3",
+      "duration_ms": 0,
+      "status": "pending",
+      "notes": "声线：低沉男声，成熟稳重，略带沙哑；基调：沉稳坚毅、内敛克制；情绪「沉重」→ 语速慢、停顿多、音量低"
+    },
+    {
+      "id": "aud-004",
+      "type": "voice",
+      "shot_id": "shot-007",
+      "character_id": "char-002",
+      "text": "你查到的，和你以为的，不一样。",
+      "emotion": "平静",
+      "file_path": "06-audio/aud-004.mp3",
+      "duration_ms": 0,
+      "status": "pending",
+      "notes": "声线：清冷女声，克制而清晰；基调：清冷神秘、疏离克制；情绪「平静」→ 语速自然、语调平稳"
+    },
+    {
+      "id": "aud-005",
+      "type": "voice",
+      "shot_id": "shot-009",
+      "character_id": "char-001",
+      "text": "那你告诉我，真相是什么。",
+      "emotion": "坚定",
+      "file_path": "06-audio/aud-005.mp3",
+      "duration_ms": 0,
+      "status": "pending",
+      "notes": "声线：低沉男声，成熟稳重，略带沙哑；基调：沉稳坚毅、内敛克制；情绪「坚定」→ 语速稳、咬字清晰、音量平稳有力"
+    },
+    {
+      "id": "aud-006",
+      "type": "voice",
+      "shot_id": "shot-011",
+      "character_id": "char-002",
+      "text": "三年前那晚，我看见了。",
+      "emotion": "沉重",
+      "file_path": "06-audio/aud-006.mp3",
+      "duration_ms": 0,
+      "status": "pending",
+      "notes": "声线：清冷女声，克制而清晰；基调：清冷神秘、疏离克制；情绪「沉重」→ 语速慢、停顿多、音量低"
+    },
+    {
+      "id": "aud-007",
+      "type": "voice",
+      "shot_id": "shot-013",
+      "character_id": "char-001",
+      "text": "这是死者的。",
+      "emotion": "沉重",
+      "file_path": "06-audio/aud-007.mp3",
+      "duration_ms": 0,
+      "status": "pending",
+      "notes": "声线：低沉男声，成熟稳重，略带沙哑；基调：沉稳坚毅、内敛克制；情绪「沉重」→ 语速慢、停顿多、音量低"
+    },
+    {
+      "id": "aud-008",
+      "type": "voice",
+      "shot_id": "shot-014",
+      "character_id": "char-002",
+      "text": "是。",
+      "emotion": "平静",
+      "file_path": "06-audio/aud-008.mp3",
+      "duration_ms": 0,
+      "status": "pending",
+      "notes": "声线：清冷女声，克制而清晰；基调：清冷神秘、疏离克制；情绪「平静」→ 语速自然、语调平稳"
+    },
+    {
+      "id": "aud-009",
+      "type": "voice",
+      "shot_id": "shot-015",
+      "character_id": "char-002",
+      "text": "但他不是自杀。",
+      "emotion": "坚定",
+      "file_path": "06-audio/aud-009.mp3",
+      "duration_ms": 0,
+      "status": "pending",
+      "notes": "声线：清冷女声，克制而清晰；基调：清冷神秘、疏离克制；情绪「坚定」→ 语速稳、咬字清晰、音量平稳有力"
+    },
+    {
+      "id": "aud-010",
+      "type": "voice",
+      "shot_id": "shot-017",
+      "character_id": "char-002",
+      "text": "林川。",
+      "emotion": "紧张",
+      "file_path": "06-audio/aud-010.mp3",
+      "duration_ms": 0,
+      "status": "pending",
+      "notes": "声线：清冷女声，克制而清晰；基调：清冷神秘、疏离克制；情绪「紧张」→ 语速略快、气息浅、句尾微上扬"
+    },
+    {
+      "id": "aud-011",
+      "type": "voice",
+      "shot_id": "shot-018",
+      "character_id": "char-002",
+      "text": "你也看到了。",
+      "emotion": "平静",
+      "file_path": "06-audio/aud-011.mp3",
+      "duration_ms": 0,
+      "status": "pending",
+      "notes": "声线：清冷女声，克制而清晰；基调：清冷神秘、疏离克制；情绪「平静」→ 语速自然、语调平稳"
+    },
+    {
+      "id": "aud-012",
+      "type": "voice",
+      "shot_id": "shot-020",
+      "character_id": "char-001",
+      "text": "我看到了。",
+      "emotion": "沉重",
+      "file_path": "06-audio/aud-012.mp3",
+      "duration_ms": 0,
+      "status": "pending",
+      "notes": "声线：低沉男声，成熟稳重，略带沙哑；基调：沉稳坚毅、内敛克制；情绪「沉重」→ 语速慢、停顿多、音量低"
+    },
+    {
+      "id": "aud-013",
+      "type": "bgm",
+      "shot_id": "",
+      "character_id": "",
+      "text": "低沉悬疑氛围，缓慢节奏，冷色调",
+      "emotion": "",
+      "file_path": "06-audio/aud-013.mp3",
+      "duration_ms": 0,
+      "status": "pending",
+      "notes": "BGM：低沉悬疑氛围，缓慢节奏，冷色调"
+    }
+  ]
+}

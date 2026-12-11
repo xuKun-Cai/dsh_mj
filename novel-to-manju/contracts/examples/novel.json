@@ -1,0 +1,30 @@
+{
+  "schema": "novel/v1",
+  "version": "1.0.0",
+  "project_id": "demo-rainy-rooftop",
+  "title": "雨夜天台",
+  "synopsis": "一名刑警在雨夜天台与神秘女子对峙，揭开一桩旧案。",
+  "metadata": {
+    "genre": "都市悬疑",
+    "tags": ["悬疑", "都市", "雨夜"],
+    "author": "示例",
+    "source_file": "sample-novel.txt"
+  },
+  "characters": [
+    { "id": "char-001", "name": "林川", "role": "主角", "description": "经验丰富的刑警" },
+    { "id": "char-002", "name": "苏晚", "role": "关键人物", "description": "神秘的女子" }
+  ],
+  "chapters": [
+    {
+      "id": "ch-001",
+      "index": 1,
+      "title": "第一章 雨夜来客",
+      "paragraphs": [
+        { "type": "scene", "text": "深夜，城市笼罩在暴雨中。" },
+        { "type": "narration", "text": "林川站在天台边缘，雨水顺着他的伞骨滴落。" },
+        { "type": "dialogue", "speaker": "苏晚", "text": "你终于来了。" },
+        { "type": "dialogue", "speaker": "林川", "text": "这案子，藏了三年。今晚该有个了结。" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Console do fluxo de quadrinhos",
+    "description": "Mostra o pipeline de romance para quadrinhos e sete interruptores de etapas em uma aba de sessão, salvos localmente por sessão.",
+    "detail": "docs/DETAIL.md"
+  }
+}

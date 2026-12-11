@@ -1,0 +1,21 @@
+{
+  "schema": "project/v1",
+  "version": "1.0.0",
+  "project_id": "demo-generated",
+  "title": "旧书店的来信",
+  "author": "AI 生成",
+  "genre": "都市悬疑",
+  "source": { "type": "generated", "origin": "用户设定：都市悬疑短篇" },
+  "language": "zh-CN",
+  "created_at": "2026-12-11T14:10:00+08:00",
+  "updated_at": "2026-12-11T14:10:00+08:00",
+  "pipeline": {
+    "novel": { "status": "done", "output": "01-novel/novel.json" },
+    "script": { "status": "pending", "output": "02-script/script.json" },
+    "bible": { "status": "pending", "output": "03-bible/bible.json" },
+    "storyboard": { "status": "pending", "output": "04-storyboard/storyboard.json" },
+    "frames": { "status": "pending", "output": "05-frames/frames.json" },
+    "audio": { "status": "pending", "output": "06-audio/audio.json" },
+    "final": { "status": "pending", "output": "07-final/final.json" }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "schema": "policy/v1",
+  "version": "1.0.0",
+  "name": "小说生成步骤策略",
+  "description": "短篇模式：覆盖全局章节数为 3。其余继承全局。",
+  "creation": {
+    "novel": {
+      "chapter_count": 3
+    }
+  }
+}

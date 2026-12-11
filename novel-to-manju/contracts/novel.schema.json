@@ -1,0 +1,66 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "novel-to-manju/novel/v1",
+  "title": "Novel 规范化小说",
+  "type": "object",
+  "required": ["schema", "version", "project_id", "title", "chapters"],
+  "properties": {
+    "schema": { "const": "novel/v1" },
+    "version": { "type": "string" },
+    "project_id": { "type": "string" },
+    "title": { "type": "string" },
+    "synopsis": { "type": "string", "description": "故事梗概" },
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "genre": { "type": "string" },
+        "tags": { "type": "array", "items": { "type": "string" } },
+        "author": { "type": "string" },
+        "source_file": { "type": "string" }
+      }
+    },
+    "characters": {
+      "type": "array",
+      "description": "出现的角色简表（供下游参考）",
+      "items": { "$ref": "#/definitions/characterRef" }
+    },
+    "chapters": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/chapter" }
+    }
+  },
+  "definitions": {
+    "characterRef": {
+      "type": "object",
+      "required": ["id", "name"],
+      "properties": {
+        "id": { "type": "string", "example": "char-001" },
+        "name": { "type": "string" },
+        "role": { "type": "string", "description": "主角/配角/反派" },
+        "description": { "type": "string" }
+      }
+    },
+    "chapter": {
+      "type": "object",
+      "required": ["id", "index", "title", "paragraphs"],
+      "properties": {
+        "id": { "type": "string", "example": "ch-001" },
+        "index": { "type": "integer", "description": "章节序号，从 1 开始" },
+        "title": { "type": "string" },
+        "paragraphs": {
+          "type": "array",
+          "description": "段落列表；旁白与对白混排",
+          "items": {
+            "type": "object",
+            "required": ["type", "text"],
+            "properties": {
+              "type": { "type": "string", "enum": ["narration", "dialogue", "thought", "scene"] },
+              "speaker": { "type": "string", "description": "type=dialogue/thought 时必填" },
+              "text": { "type": "string" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

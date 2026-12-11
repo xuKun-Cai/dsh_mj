@@ -1,0 +1,12 @@
+{
+  "schema": "policy/v1",
+  "version": "1.0.0",
+  "name": "设定集步骤策略",
+  "description": "竖屏漫剧：覆盖画风比例为 9:16，风格关键词 8 个。其余继承全局。",
+  "creation": {
+    "bible": {
+      "aspect_ratio": "9:16",
+      "style_keywords_count": 8
+    }
+  }
+}

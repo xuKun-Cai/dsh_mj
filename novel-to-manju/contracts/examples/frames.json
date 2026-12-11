@@ -1,0 +1,15 @@
+{
+  "schema": "frames/v1",
+  "version": "1.0.0",
+  "project_id": "demo-rainy-rooftop",
+  "style_keywords": ["国漫写实", "电影感光影", "冷色调", "雨夜", "高质量"],
+  "frames": [
+    {
+      "shot_id": "shot-001",
+      "image_path": "05-frames/shot-001.png",
+      "prompt_used": "深夜暴雨中的城市天台，一名穿深色风衣的男人撑伞站在天台边缘，远处城市灯火朦胧，冷色调电影感光影，国漫写实风格，高质量",
+      "status": "pending",
+      "notes": ""
+    }
+  ]
+}

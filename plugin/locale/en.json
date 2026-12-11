@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Comic workflow console",
+    "description": "Shows the novel-to-comic workflow pipeline and seven step switches in a session tab, saved locally per session.",
+    "detail": "docs/DETAIL.md"
+  }
+}

@@ -1,0 +1,14 @@
+.DS_Store
+Thumbs.db
+*.log
+node_modules/
+__pycache__/
+*.pyc
+### Generated media / large artifacts (kept out of git)
+*.mp4
+*.png
+*.jpg
+*.mp3
+!plugin/icon.svg
+# Keep the small placeholder frame used by the demo? Uncomment if needed.
+# !novel-to-manju/projects/**/05-frames/*.png

@@ -1,0 +1,7 @@
+{
+  "schema": "policy/v1",
+  "version": "1.0.0",
+  "name": "Golden 项目策略",
+  "description": "项目级覆盖：全局章节数改为 2",
+  "creation": { "novel": { "chapter_count": 2 } }
+}

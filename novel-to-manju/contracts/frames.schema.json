@@ -1,0 +1,28 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "novel-to-manju/frames/v1",
+  "title": "Frames 画面清单",
+  "type": "object",
+  "required": ["schema", "version", "project_id", "frames"],
+  "properties": {
+    "schema": { "const": "frames/v1" },
+    "version": { "type": "string" },
+    "project_id": { "type": "string" },
+    "style_keywords": { "type": "array", "items": { "type": "string" } },
+    "frames": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["shot_id", "image_path", "status"],
+        "properties": {
+          "shot_id": { "type": "string" },
+          "image_path": { "type": "string", "description": "相对项目根目录的图片路径" },
+          "prompt_used": { "type": "string", "description": "实际使用的生成提示词" },
+          "seed": { "type": "string" },
+          "status": { "type": "string", "enum": ["pending", "generated", "approved", "revision"] },
+          "notes": { "type": "string" }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "schema": "policy/v1",
+  "version": "1.0.0",
+  "name": "配音步骤策略",
+  "description": "BGM 音量降到 0.1 突出对白。其余继承全局。",
+  "creation": {
+    "audio": {
+      "bgm_volume": 0.1
+    }
+  }
+}

@@ -1,0 +1,3 @@
+- insert:
+    - id: '@local/manju-workflow-console:workflow-console'
+      name: '@local/manju-workflow-console'

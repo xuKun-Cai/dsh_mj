@@ -1,0 +1,248 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "novel-to-manju/policy/v1",
+  "title": "Policy 规则策略",
+  "description": "策略分层：内置默认 < 全局(pipeline) < 步骤(stage)。步骤策略只写差异项，深度合并覆盖全局。既用于流水线也可单独使用。",
+  "type": "object",
+  "required": [
+    "schema",
+    "version"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "policy/v1"
+    },
+    "version": {
+      "type": "string",
+      "example": "1.0.0"
+    },
+    "name": {
+      "type": "string",
+      "description": "策略名称，便于识别"
+    },
+    "description": {
+      "type": "string"
+    },
+    "creation": {
+      "type": "object",
+      "description": "创作参数：控制各步骤的创作判断",
+      "properties": {
+        "novel": {
+          "type": "object",
+          "properties": {
+            "chapter_count": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "默认章节数"
+            },
+            "style": {
+              "type": "string",
+              "description": "叙事风格，如 悬疑/细腻/爽快"
+            },
+            "synopsis_required": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false
+        },
+        "script": {
+          "type": "object",
+          "properties": {
+            "dialogue_density": {
+              "type": "string",
+              "enum": [
+                "low",
+                "medium",
+                "high"
+              ],
+              "description": "对白密度"
+            },
+            "externalize_thought": {
+              "type": "boolean",
+              "description": "心理描写是否外化为动作"
+            },
+            "max_chars_per_line": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "additionalProperties": false
+        },
+        "bible": {
+          "type": "object",
+          "properties": {
+            "personality_modulation_strength": {
+              "type": "string",
+              "enum": [
+                "subtle",
+                "medium",
+                "strong"
+              ],
+              "description": "性格对表情的调制强度"
+            },
+            "require_expression_profile": {
+              "type": "boolean",
+              "description": "是否强制性格表演档案"
+            },
+            "style_keywords_count": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "aspect_ratio": {
+              "type": "string",
+              "enum": [
+                "16:9",
+                "9:16",
+                "1:1",
+                "4:3",
+                "3:4"
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "storyboard": {
+          "type": "object",
+          "properties": {
+            "duration_ms": {
+              "type": "object",
+              "properties": {
+                "min": {
+                  "type": "integer"
+                },
+                "max": {
+                  "type": "integer"
+                },
+                "dialogue_ms_per_char": {
+                  "type": "integer",
+                  "description": "对白每字估算毫秒"
+                }
+              },
+              "additionalProperties": false
+            },
+            "camera_style": {
+              "type": "string",
+              "enum": [
+                "写实",
+                "电影感",
+                "快节奏",
+                "静态"
+              ]
+            },
+            "use_expression_profile": {
+              "type": "boolean",
+              "description": "画面提示词是否必须用性格调制表情"
+            }
+          },
+          "additionalProperties": false
+        },
+        "frames": {
+          "type": "object",
+          "properties": {
+            "preserve_prompt_verbatim": {
+              "type": "boolean",
+              "description": "是否原样保留分镜提示词"
+            },
+            "prefer_reference_image": {
+              "type": "boolean",
+              "description": "有定妆图时是否优先用参考图"
+            }
+          },
+          "additionalProperties": false
+        },
+        "audio": {
+          "type": "object",
+          "properties": {
+            "bgm_volume": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "voice_emotion_modulation": {
+              "type": "boolean",
+              "description": "声线是否按情绪调制"
+            },
+            "subtitle_required": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "execution": {
+      "type": "object",
+      "description": "执行策略：控制工具选择与运行行为",
+      "properties": {
+        "strictness": {
+          "type": "object",
+          "properties": {
+            "require_acceptance_between_stages": {
+              "type": "boolean",
+              "description": "每步后是否强制验收"
+            },
+            "fail_on_warning": {
+              "type": "boolean",
+              "description": "出现 WARN 是否视为失败"
+            },
+            "allow_degradation": {
+              "type": "boolean",
+              "description": "是否允许缺图缺音降级"
+            }
+          },
+          "additionalProperties": false
+        },
+        "tools": {
+          "type": "object",
+          "description": "各步骤工具/模型选择；留空表示用会话默认",
+          "properties": {
+            "image_provider": {
+              "type": "string"
+            },
+            "image_model": {
+              "type": "string"
+            },
+            "tts_provider": {
+              "type": "string"
+            },
+            "video_encoder": {
+              "type": "string",
+              "enum": [
+                "ffmpeg",
+                "none"
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "degradation": {
+          "type": "object",
+          "properties": {
+            "missing_image": {
+              "type": "string",
+              "enum": [
+                "placeholder",
+                "skip",
+                "fail"
+              ],
+              "description": "缺图处理"
+            },
+            "missing_audio": {
+              "type": "string",
+              "enum": [
+                "silence",
+                "skip",
+                "fail"
+              ],
+              "description": "缺音处理"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "schema": "policy/v1",
+  "version": "1.0.0",
+  "name": "默认全局策略",
+  "description": "整部漫剧的统一规则。各步骤策略只写需要覆盖的差异项。",
+  "creation": {
+    "novel": {
+      "chapter_count": 5,
+      "style": "悬疑细腻",
+      "synopsis_required": true
+    },
+    "script": {
+      "dialogue_density": "medium",
+      "externalize_thought": true,
+      "max_chars_per_line": 80
+    },
+    "bible": {
+      "personality_modulation_strength": "strong",
+      "require_expression_profile": true,
+      "style_keywords_count": 6,
+      "aspect_ratio": "16:9"
+    },
+    "storyboard": {
+      "duration_ms": { "min": 2000, "max": 6000, "dialogue_ms_per_char": 230 },
+      "camera_style": "电影感",
+      "use_expression_profile": true
+    },
+    "frames": {
+      "preserve_prompt_verbatim": true,
+      "prefer_reference_image": true
+    },
+    "audio": {
+      "bgm_volume": 0.15,
+      "voice_emotion_modulation": true,
+      "subtitle_required": true
+    }
+  },
+  "execution": {
+    "strictness": {
+      "require_acceptance_between_stages": true,
+      "fail_on_warning": false,
+      "allow_degradation": true
+    },
+    "tools": {
+      "image_provider": "",
+      "image_model": "",
+      "tts_provider": "",
+      "video_encoder": "ffmpeg"
+    },
+    "degradation": {
+      "missing_image": "placeholder",
+      "missing_audio": "silence"
+    }
+  }
+}

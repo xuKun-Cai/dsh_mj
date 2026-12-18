@@ -1,0 +1,10 @@
+{
+  "backend": "draw_things",
+  "model": "flux_2_klein_4b_q6p.ckpt",
+  "width": 1024,
+  "height": 576,
+  "steps": 20,
+  "negative_prompt": "blurry, low quality, watermark, deformed hands, extra fingers, text artifacts",
+  "comfyui_url": "http://127.0.0.1:7860",
+  "notes": "macOS=draw_things; Windows=switch backend to comfyui and start local ComfyUI at 7860"
+}

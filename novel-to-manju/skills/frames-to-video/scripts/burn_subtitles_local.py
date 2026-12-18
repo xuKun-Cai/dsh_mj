@@ -49,13 +49,19 @@ def main():
     for sh in sb["shots"]:
         sid = sh["id"]
         fr = byid[sid]
-        # remember original once
-        orig = fr.get("notes_meta_original") or fr["image_path"]
-        if "locally rendered" in (fr.get("notes") or ""):
-            orig = fr["image_path"]  # these were never subtitled
+        # Source of truth is the CURRENT image_path. Only when it already
+        # points to a previously subtitled image do we fall back to the
+        # remembered original — otherwise re-running after a swap would
+        # silently burn subtitles onto stale pre-swap frames.
+        ip = fr.get("image_path") or ""
+        if "_subtitled/" in ip:
+            orig = fr.get("notes_meta_original") or ip
+        else:
+            orig = ip
+            fr["notes_meta_original"] = ip
         src = proj / orig
         if not src.exists():
-            src = proj / fr["image_path"]
+            src = proj / ip
         img = Image.open(src).convert("RGB")
         w, h = img.size
         a = sh.get("audio") or {}

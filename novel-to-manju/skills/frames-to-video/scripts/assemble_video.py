@@ -62,9 +62,9 @@ def main():
     if bp.exists():
         bible = json.loads(bp.read_text())
     ar = (bible.get("style") or {}).get("aspect_ratio", "16:9")
-    W, H = (640, 360) if args.fast else (1920, 1080)
+    W, H = (1280, 720) if args.fast else (1920, 1080)
     if ar == "9:16":
-        W, H = (360, 640) if args.fast else (1080, 1920)
+        W, H = (720, 1280) if args.fast else (1080, 1920)
 
     shots = sorted(sb.get("shots") or [], key=lambda s: s.get("index", 0))
     notes = []

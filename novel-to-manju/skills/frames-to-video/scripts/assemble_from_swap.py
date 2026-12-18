@@ -24,6 +24,29 @@ HERE = Path(__file__).resolve()
 SKILL = HERE.parent
 
 
+def pil_python():
+    """Return a python interpreter that has PIL available.
+
+    The subtitle burner needs PIL, which lives in the DSH bundled Python, not
+    necessarily in sys.executable. Try a few known locations.
+    """
+    candidates = [
+        sys.executable,
+        Path.home() / "Library/Application Support/dsh-desktop/harness/dsh-runtimes/dsh-primary-runtime/dependencies/python/bin/python3",
+    ]
+    for py in candidates:
+        if not py or not Path(str(py)).exists():
+            continue
+        try:
+            r = subprocess.run([str(py), "-c", "import PIL"],
+                               stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            if r.returncode == 0:
+                return str(py)
+        except Exception:
+            pass
+    return sys.executable
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("project_dir")
@@ -47,12 +70,18 @@ def main():
     for row in manifest["frames"]:
         sid = row["shot_id"]
         src = proj / row["local_file"]
+        # Prefer pre-downscaled images (_prepped) when available: originals are
+        # 5440x3060 (~27MB) and make ffmpeg rescale extremely slowly.
+        prepped = proj / f"05-frames/_prepped/{sid}.png"
+        if prepped.exists():
+            src = prepped
         dst = proj / f"05-frames/_final_src/{sid}.png"
         dst.parent.mkdir(parents=True, exist_ok=True)
         if src.exists():
             shutil.copy(src, dst)
             byid[sid]["image_path"] = f"05-frames/_final_src/{sid}.png"
             byid[sid]["notes"] = "user-provided swap image"
+            byid[sid].pop("notes_meta_original", None)  # clear stale pre-swap source
             used.append(sid)
         else:
             # keep current frame as fallback
@@ -64,7 +93,7 @@ def main():
 
     # 3) burn subtitles onto the chosen frames (PIL, no ffmpeg libass needed)
     burn = SKILL / "burn_subtitles_local.py"
-    r = subprocess.run([sys.executable, str(burn), str(proj)],
+    r = subprocess.run([pil_python(), str(burn), str(proj)],
                        stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
     print(r.stdout.strip())
     if r.returncode != 0:

@@ -77,7 +77,7 @@ def main():
     voice_by_shot = {t["shot_id"]: t for t in audio.get("tracks") or []
                      if t.get("type") == "voice" and t.get("status") == "generated"}
 
-    w, h = (1280, 720) if not args.fast else (960, 540)
+    w, h = (1280, 720) if not args.fast else (1280, 720)
     out_dir = proj / "07-final"
     seg_dir = out_dir / "_cine_segments"
     seg_dir.mkdir(parents=True, exist_ok=True)

@@ -94,6 +94,12 @@ def main():
         if not src.exists():
             src = proj / fr.get("image_path", "")
         img = src
+        # Prefer a Wav2Lip lip-sync clip when available: the character's mouth
+        # moves with speech while the camera move is still applied on top.
+        lipsync = proj / f"05-frames/_lipsync/{sid}.mp4"
+        use_video = lipsync.exists() and lipsync.stat().st_size > 0
+        if use_video:
+            img = lipsync
         if not img.exists():
             notes.append(f"{sid}: image missing, skipped")
             continue
@@ -101,9 +107,14 @@ def main():
         nframes = max(2, int(dur * 24))
         vf = filter_for(sh.get("camera", ""), nframes, w, h)
         seg = seg_dir / f"seg-{i:03d}.mp4"
-        cmd = ["ffmpeg", "-y", "-loop", "1", "-framerate", "24", "-i", str(img),
-               "-vf", vf, "-frames:v", str(nframes), "-c:v", "libx264", "-preset", "fast",
-               "-pix_fmt", "yuv420p", "-an", str(seg)]
+        if use_video:
+            cmd = ["ffmpeg", "-y", "-i", str(img),
+                   "-vf", vf, "-frames:v", str(nframes), "-c:v", "libx264", "-preset", "fast",
+                   "-pix_fmt", "yuv420p", "-an", str(seg)]
+        else:
+            cmd = ["ffmpeg", "-y", "-loop", "1", "-framerate", "24", "-i", str(img),
+                   "-vf", vf, "-frames:v", str(nframes), "-c:v", "libx264", "-preset", "fast",
+                   "-pix_fmt", "yuv420p", "-an", str(seg)]
         r = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
         if r.returncode != 0 or not seg.exists() or seg.stat().st_size == 0:
             notes.append(f"{sid}: segment failed ({r.stdout[-120:]})")

@@ -33,3 +33,13 @@ python3 skills/frames-to-video/scripts/local_t2v.py \
 - 文生视频（T2V）：从文字生成镜头
 - 图生视频（I2V）：需换 5B TI2V 模型（24GB，本机下载/运行受限）
 - 与 Seedance 的差距：FastMetal-1.3B 是轻量快速模型，画质和指令遵循明显弱于 Seedance 2.0；5B 版更接近但仍非同级
+
+## 2026-12-22 更新：5B 已验证，效果接近参考视频
+
+- 模型：`FastVideo/FastMetal-5B-QAD`（ModelScope，5.3GB），路径 `models/fastmetal5`
+- 入口：`tools/fastvideo-src/examples/inference/basic/mlx_wan22_generate.py`
+- 封装：`skills/frames-to-video/scripts/local_t2v_5b.py`（`--portrait` 出 704×1280 竖屏）
+- 实测：M1 Pro 16GB 生成 41 帧 720p 竖屏约 12-15 分钟，输出 1.7 秒
+- 效果：真人质感、光影、细节明显优于 1.3B，接近参考视频（720×1280 便利店镜头）水准
+- 关键：`examples/` 目录需加 `__init__.py` 才能 import；缓存仍用 fake HOME
+- 结论：质量差主要是 1.3B 档位 + 640×384 分辨率问题，不是提示词

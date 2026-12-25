@@ -19,7 +19,24 @@
     ├── policies/            全局 + 7 步骤策略模板
     ├── skills/              8 个独立 skill
     ├── projects/            黄金基线 + demo 项目
-    └── docs/policy-guide.md 策略配置指南
+    └── docs/
+        ├── policy-guide.md      策略配置指南
+        ├── local-t2v-setup.md   本机文生视频（FastMetal-5B-QAD）
+        ├── lipsync-wav2lip.md   本地唇形同步
+        └── local-image-backend.md 可插拔生图后端
+
+## 已验证的本地文生视频（免费、离线、Apple Silicon）
+
+本机 M1 Pro 16GB 已实测 `FastMetal-5B-QAD`（ModelScope 5.3GB，MLX 量化）：
+- 输出 704×1280 竖屏、真人电影质感，接近参考视频效果
+- 生成约 5 分钟/段（41 帧 ≈ 1.7 秒）
+- 封装脚本：`novel-to-manju/skills/frames-to-video/scripts/local_t2v_5b.py`
+  ```bash
+  python3 novel-to-manju/skills/frames-to-video/scripts/local_t2v_5b.py \
+    "cinematic live-action portrait, ..." out.mp4 --frames 41 --portrait
+  ```
+- 10 秒测试片见 `novel-to-manju/projects/t2v-5b-demo/07-final/output.mp4`
+- 模型不随仓库分发，换机后按 `novel-to-manju/docs/local-t2v-setup.md` 重新下载
 ```
 
 ## 安装插件（Windows / macOS 通用）
